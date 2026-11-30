@@ -1,8 +1,18 @@
 from models import COLORS
 from printer import printer
 from create_printable_mazes import create_hex_maze
-import MazeGenerator
+import MazeGenerator as mzg
 
+def regenerate_maze(
+        maze_gen: mzg.MazeGenerator) -> mzg.MazeGenerator:
+    new_mazegen = mzg.MazeGenerator(maze_gen.width,
+                                    maze_gen.height,
+                                    maze_gen.entry,
+                                    maze_gen.exit_pos,
+                                    maze_gen.perfect,
+                                    maze_gen.output_file,
+                                    None)
+    return new_mazegen
 
 
 def display_menu() -> str:
@@ -18,7 +28,7 @@ def display_menu() -> str:
         return "4"
 
 
-def run_menu( maze_gen: MazeGenerator.MazeGenerator) -> None:
+def run_menu( maze_gen: mzg.MazeGenerator) -> None:
     show_solution = False
     hex_maze = create_hex_maze(maze_gen.maze)
     colors = list(COLORS)
@@ -35,7 +45,8 @@ def run_menu( maze_gen: MazeGenerator.MazeGenerator) -> None:
         match choice.strip():
             case "1":
                 print("\033c", end="", flush=True)
-                print("first option")
+                maze_gen = regenerate_maze(maze_gen)
+                hex_maze = create_hex_maze(maze_gen.maze)
             case "2":
                 print("\033c", end="", flush=True)
                 show_solution = not show_solution
@@ -52,7 +63,3 @@ def run_menu( maze_gen: MazeGenerator.MazeGenerator) -> None:
                       COLORS.reset.value)
                 print("\033c", end="", flush=True)
                 
-
-
-if __name__ == "__main__":
-    run_menu()
