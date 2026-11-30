@@ -1,0 +1,58 @@
+from models import COLORS
+from printer import printer
+from create_printable_mazes import create_hex_maze
+import MazeGenerator
+
+
+
+def display_menu() -> str:
+    try:
+        print("1 - Generate another maze")
+        print("2 - Show/Hide solution")
+        print("3 - Change maze colours")
+        print("4 - Exit")
+        choice = input("Enter your choice 1 - 4: ")
+        return choice
+    except KeyboardInterrupt:
+        print(COLORS.crimson.value, "\nKeyboardInterrupt", COLORS.reset.value)
+        return "4"
+
+
+def run_menu( maze_gen: MazeGenerator.MazeGenerator) -> None:
+    show_solution = False
+    hex_maze = create_hex_maze(maze_gen.maze)
+    colors = list(COLORS)
+    index = 0
+    wall_color = colors[index]
+    while True:
+        printer(hex_maze,
+                    maze_gen.entry,
+                    maze_gen.exit_pos,
+                    maze_gen.final_path,
+                    wall_color,
+                    show_solution)
+        choice = display_menu()
+        match choice.strip():
+            case "1":
+                print("\033c", end="", flush=True)
+                print("first option")
+            case "2":
+                print("\033c", end="", flush=True)
+                show_solution = not show_solution
+            case "3":
+                print("\033c", end="", flush=True)
+                index += 1
+                if index > len(colors) - 1:
+                    index = 0
+                wall_color= colors[index]
+            case "4":
+                break
+            case _:
+                print(COLORS.crimson.value, "invalid option",
+                      COLORS.reset.value)
+                print("\033c", end="", flush=True)
+                
+
+
+if __name__ == "__main__":
+    run_menu()

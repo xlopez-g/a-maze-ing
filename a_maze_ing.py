@@ -2,13 +2,12 @@ import sys
 
 from parser import parser, reader
 
-from printer import printer
-
 from pydantic import ValidationError
+
+from menu import run_menu
 
 import MazeGenerator
 
-from create_printable_mazes import create_hex_maze
 
 
 if __name__ == "__main__":
@@ -56,9 +55,7 @@ if __name__ == "__main__":
                                           output_file,
                                           seed)
 
-    hex_maze = create_hex_maze(mazegen.maze)
+    
 
-    printer(hex_maze,
-            mazegen.entry,
-            mazegen.exit_pos,
-            mazegen.final_path)
+    run_menu(mazegen)
+

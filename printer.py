@@ -1,5 +1,5 @@
 import numpy as np
-from models import HexMaze, PrintMaze, COLORS
+from models import HexMaze, COLORS
 
 def print_box(matrix: np.ndarray,
               show: bool,
@@ -107,10 +107,10 @@ def mark_solution(matrix: np.ndarray,
 def printer(hex_maze: HexMaze,
             entry_point: tuple[int, int],
             exit_point: tuple[int, int],
-            solution_path: str):
-    show_solution: bool = True
+            solution_path: str,
+            wall_color: COLORS,
+            show_solution: bool):
     simple_square = "██"
-    wall_color = COLORS.orange
 
     #altura y anchura real para poder representar en la terminal junto al borde exterior
     width = hex_maze.width * 2 + 1
