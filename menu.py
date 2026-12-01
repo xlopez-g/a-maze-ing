@@ -1,4 +1,5 @@
 from models import COLORS
+from themes import Themes
 from printer import printer
 from create_printable_mazes import create_hex_maze
 import MazeGenerator as mzg
@@ -26,20 +27,23 @@ def display_menu() -> str:
     except KeyboardInterrupt:
         print(COLORS.crimson.value, "\nKeyboardInterrupt", COLORS.reset.value)
         return "4"
+    except Exception as e:
+        print(COLORS.crimson.value, "\n", e, COLORS.reset.value)
+        return "4"
 
 
 def run_menu( maze_gen: mzg.MazeGenerator) -> None:
     show_solution = False
     hex_maze = create_hex_maze(maze_gen.maze)
-    colors = list(COLORS)
+    colors = list(Themes)
     index = 0
-    wall_color = colors[index]
+    theme = colors[index]
     while True:
         printer(hex_maze,
                     maze_gen.entry,
                     maze_gen.exit_pos,
                     maze_gen.final_path,
-                    wall_color,
+                    theme,
                     show_solution)
         choice = display_menu()
         match choice.strip():
@@ -55,7 +59,7 @@ def run_menu( maze_gen: mzg.MazeGenerator) -> None:
                 index += 1
                 if index > len(colors) - 1:
                     index = 0
-                wall_color= colors[index]
+                theme= colors[index]
             case "4":
                 break
             case _:

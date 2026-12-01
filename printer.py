@@ -1,35 +1,39 @@
 import numpy as np
-from models import HexMaze, COLORS
+from models import HexMaze
+from themes import Themes
+from models import COLORS
 
 def print_box(matrix: np.ndarray,
               show: bool,
-              wall_color: COLORS) -> None:
+              theme: Themes) -> None:
     height, width = matrix.shape
     for yindex in range(height):#imprime cuadrado a cuadrado incluyendo los bordes
         for xindex in range(width):
             if matrix[yindex, xindex] == "XX":
-                print(COLORS.green.value, "██",
+                print(theme.value["entry_point"].value, "██",
                       COLORS.reset.value, sep ="", end="")
             elif matrix[yindex, xindex] == "EE":
-                print(COLORS.red.value, "██",
+                print(theme.value["exit_point"].value, "██",
                       COLORS.reset.value, sep="", end="")
             elif matrix[yindex, xindex] == "42":
-                print(COLORS.grey.value, "██",
+                print(theme.value["forty_two_center"].value, "██",
                       COLORS.reset.value, sep="", end="")
             elif matrix[yindex, xindex] == "41":
-                print(COLORS.lime.value, "██",
+                print(theme.value["around_forty_two"].value, "██",
                       COLORS.reset.value, sep="", end="")
             elif matrix[yindex, xindex] == "SS":
                 if show:
-                    print(COLORS.cyan.value, "██",
+                    print(theme.value["solution"].value, "██",
                         COLORS.reset.value, sep="", end="")
                 else:
-                    print("  ", end="")
+                    print(theme.value["background"].value, "██",
+                          COLORS.reset.value, sep="", end="")
             elif matrix[yindex, xindex] == "██":
-                print(wall_color.value, "██",
+                print(theme.value["wall_color"].value, "██",
                       COLORS.reset.value, sep ="", end="")
             else:
-                print(matrix[yindex, xindex], end="")
+                print(theme.value["background"].value, "██",
+                      COLORS.reset.value, sep ="", end="")
         print("")
 
 
@@ -108,7 +112,7 @@ def printer(hex_maze: HexMaze,
             entry_point: tuple[int, int],
             exit_point: tuple[int, int],
             solution_path: str,
-            wall_color: COLORS,
+            themes: Themes,
             show_solution: bool):
     simple_square = "██"
 
@@ -124,7 +128,7 @@ def printer(hex_maze: HexMaze,
     mark_solution(matrix, entry_point, solution_path)
     mark_positions(matrix, entry_point, exit_point)
     
-    print_box(matrix, show_solution, wall_color)
+    print_box(matrix, show_solution, themes)
     #print(solution_path)
 
     
