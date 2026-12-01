@@ -1,8 +1,11 @@
 import random
+from typing import Any
 
 from models import CellMaze, VisitedMaze
 
-from directions import define_direction, short_direction, create_wall, create_conexion, three_wall_cells
+from directions import (define_direction, short_direction,
+                        create_wall, create_conexion,
+                        three_wall_cells)
 
 from neighbours import openable_neighbours
 from neighbours import check_open_neighbours
@@ -19,7 +22,7 @@ class MazeGenerator:
                  entry: tuple[int, int],
                  exit_pos: tuple[int, int],
                  perfect: bool,
-                 output_file,
+                 output_file: Any,
                  seed: int | None) -> None:
 
         self.width = width
@@ -97,8 +100,10 @@ class MazeGenerator:
             valid_neighbours = check_open_neighbours(maze,
                                                      queue[0][0],
                                                      queue[0][1])
-            not_visited_neighbours = [neighbours for neighbours in valid_neighbours
-                                      if visited_maze.grid[neighbours] is False]
+            not_visited_neighbours = [neighbours for neighbours in
+                                      valid_neighbours
+                                      if visited_maze.grid[neighbours]
+                                      is False]
 
             for neighbour in not_visited_neighbours:
                 parents_dict.update({neighbour: queue[0]})
@@ -210,16 +215,20 @@ class MazeGenerator:
 
         result = True
 
-        if maze.grid[y - 1, x - 1].south != 0 or maze.grid[y - 1, x - 1].east != 0:
+        if (maze.grid[y - 1, x - 1].south != 0
+                or maze.grid[y - 1, x - 1].east != 0):
             return (False)
 
-        if maze.grid[y + 1, x - 1].north != 0 or maze.grid[y + 1, x - 1].east != 0:
+        if (maze.grid[y + 1, x - 1].north != 0
+                or maze.grid[y + 1, x - 1].east != 0):
             return (False)
 
-        if maze.grid[y - 1, x + 1].south != 0 or maze.grid[y - 1, x + 1].west != 0:
+        if (maze.grid[y - 1, x + 1].south != 0
+                or maze.grid[y - 1, x + 1].west != 0):
             return (False)
 
-        if maze.grid[y + 1, x + 1].north != 0 or maze.grid[y + 1, x + 1].west != 0:
+        if (maze.grid[y + 1, x + 1].north != 0
+                or maze.grid[y + 1, x + 1].west != 0):
             return (False)
 
         return (result)

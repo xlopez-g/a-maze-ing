@@ -1,14 +1,15 @@
 from models import COLORS
 from enum import Enum
 
-class Themes (Enum) :
-    default = {"background":COLORS.grey,
-               "wall_color":COLORS.white,
-               "entry_point":COLORS.green,
-               "exit_point":COLORS.red,
-               "forty_two_center":COLORS.grey,
-               "around_forty_two":COLORS.black,
-               "solution":COLORS.cyan}
+
+class Themes (Enum):
+    default = {"background": COLORS.grey,
+               "wall_color": COLORS.white,
+               "entry_point": COLORS.green,
+               "exit_point": COLORS.red,
+               "forty_two_center": COLORS.grey,
+               "around_forty_two": COLORS.black,
+               "solution": COLORS.cyan}
 
     forest = {
         "background": COLORS.forest_green,
@@ -28,16 +29,6 @@ class Themes (Enum) :
         "forty_two_center": COLORS.darkpurple,
         "around_forty_two": COLORS.crimson,
         "solution": COLORS.turquoise
-    }
-
-    sakura = {
-        "background": COLORS.darkpurple,
-        "wall_color": COLORS.pink,
-        "entry_point": COLORS.mint,
-        "exit_point": COLORS.gold,
-        "forty_two_center": COLORS.lavender,
-        "around_forty_two": COLORS.white,
-        "solution": COLORS.coral
     }
 
     arctic = {

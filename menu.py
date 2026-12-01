@@ -4,6 +4,7 @@ from printer import printer
 from create_printable_mazes import create_hex_maze
 import MazeGenerator as mzg
 
+
 def regenerate_maze(
         maze_gen: mzg.MazeGenerator) -> mzg.MazeGenerator:
     new_mazegen = mzg.MazeGenerator(maze_gen.width,
@@ -32,7 +33,7 @@ def display_menu() -> str:
         return "4"
 
 
-def run_menu( maze_gen: mzg.MazeGenerator) -> None:
+def run_menu(maze_gen: mzg.MazeGenerator) -> None:
     show_solution = False
     hex_maze = create_hex_maze(maze_gen.maze)
     colors = list(Themes)
@@ -40,11 +41,11 @@ def run_menu( maze_gen: mzg.MazeGenerator) -> None:
     theme = colors[index]
     while True:
         printer(hex_maze,
-                    maze_gen.entry,
-                    maze_gen.exit_pos,
-                    maze_gen.final_path,
-                    theme,
-                    show_solution)
+                maze_gen.entry,
+                maze_gen.exit_pos,
+                maze_gen.final_path,
+                theme,
+                show_solution)
         choice = display_menu()
         match choice.strip():
             case "1":
@@ -59,11 +60,10 @@ def run_menu( maze_gen: mzg.MazeGenerator) -> None:
                 index += 1
                 if index > len(colors) - 1:
                     index = 0
-                theme= colors[index]
+                theme = colors[index]
             case "4":
                 break
             case _:
                 print(COLORS.crimson.value, "invalid option",
                       COLORS.reset.value)
                 print("\033c", end="", flush=True)
-                
