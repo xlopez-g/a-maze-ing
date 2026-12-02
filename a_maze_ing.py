@@ -1,13 +1,9 @@
 import sys
-
-from parser import parser, reader
-
-from pydantic import ValidationError
-
-from menu import run_menu
-
 import MazeGenerator
 
+from parser import parser, reader
+from pydantic import ValidationError
+from menu import run_menu
 
 
 if __name__ == "__main__":
@@ -55,7 +51,4 @@ if __name__ == "__main__":
                                           output_file,
                                           seed)
 
-    
-
     run_menu(mazegen)
-

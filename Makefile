@@ -5,7 +5,7 @@ PIP 		:= $(VENV)/bin/pip
 FLAKE8		:= $(VENV)/bin/flake8
 MYPY		:= $(VENV)/bin/mypy
 
-CONFIG			?=config.txt
+CONFIG		?=config.txt
 SRCS		:=$(wildcard *.py)
 
 .PHONY: install run debug clean lint lint-strict

@@ -1,5 +1,5 @@
-from models import COLORS
 from themes import Themes
+from themes import COLORS
 from printer import printer
 from create_printable_mazes import create_hex_maze
 import MazeGenerator as mzg

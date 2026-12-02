@@ -1,7 +1,7 @@
 import numpy as np
 from models import HexMaze
 from themes import Themes
-from models import COLORS
+from themes import COLORS
 
 
 def print_box(matrix: np.ndarray,

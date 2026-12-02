@@ -281,8 +281,10 @@ class MazeGenerator:
 
             valid_neighbours = check_valid_neighbours(maze, (y, x))
 
-            not_visited_neighbours = [neighbours for neighbours in valid_neighbours
-                                      if visited_maze.grid[neighbours] is False]
+            not_visited_neighbours = [neighbours for neighbours
+                                      in valid_neighbours
+                                      if visited_maze.grid[neighbours]
+                                      is False]
 
             if not_visited_neighbours:
 

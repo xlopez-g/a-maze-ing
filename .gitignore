@@ -2,3 +2,4 @@ maze.txt
 maze_analyzer.py
 .venv
 .*
+__pycache__
