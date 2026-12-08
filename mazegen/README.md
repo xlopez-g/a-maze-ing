@@ -8,6 +8,22 @@ MazeGen is a reusable Python library developed as part of the 42 A-Maze-ing proj
 - Python 3.10 or later
 - NumPy
 
+## Building the package
+
+From the original repository root, install the build tool:
+
+```bash
+python3 -m pip install build
+```
+
+Build the wheel:
+
+```bash
+python3 -m build --wheel --outdir .
+```
+
+The generated distribution can be installed and used independently of the original application.
+
 ## Installation
 
 Install the provided wheel using pip:
@@ -145,21 +161,7 @@ The following components are exposed by the package:
 - `HexMaze`: Hexadecimal maze structure.
 - `Cell`: Individual maze cell.
 
-## Building the package
 
-From the original repository root, install the build tool:
-
-```bash
-python3 -m pip install build
-```
-
-Build the wheel:
-
-```bash
-python3 -m build --wheel --outdir .
-```
-
-The generated distribution can be installed and used independently of the original application.
 
 ## License
 
