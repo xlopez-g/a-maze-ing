@@ -83,6 +83,7 @@ def run_menu(maze_gen: mazegen.MazeGenerator) -> None:
             case "4":
                 break
             case _:
+                animate = False
                 print("\033c", end="", flush=True)
-                print(COLORS.crimson.value, "Invalid input",
+                print(COLORS.crimson.value, "Invalid input\n",
                       COLORS.reset.value)
