@@ -1,4 +1,4 @@
-from models import CellMaze, BitMaze, HexMaze, Cell
+from mazegen.models import CellMaze, BitMaze, HexMaze, Cell
 
 
 def calculate_hex(cell: Cell) -> str:

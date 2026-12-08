@@ -1,17 +1,17 @@
 import random
 from typing import Any
 
-from models import CellMaze, VisitedMaze
+from mazegen.models import CellMaze, VisitedMaze
 
-from directions import (define_direction, short_direction,
-                        create_wall, create_conexion,
-                        three_wall_cells)
+from mazegen.directions import (define_direction, short_direction,
+                                create_wall, create_conexion,
+                                three_wall_cells)
 
-from neighbours import openable_neighbours
-from neighbours import check_open_neighbours
-from neighbours import check_valid_neighbours
+from mazegen.neighbours import openable_neighbours
+from mazegen.neighbours import check_open_neighbours
+from mazegen.neighbours import check_valid_neighbours
 
-from create_printable_mazes import create_hex_maze
+from mazegen.create_printable_mazes import create_hex_maze
 
 
 class MazeGenerator:
@@ -131,7 +131,7 @@ class MazeGenerator:
             print("Height not enough for 42 picture")
             forty_two_list: list[tuple[int, int]] = []
 
-        elif width < 9:
+        if width < 9:
             print("Width not enough for 42 picture")
             forty_two_list = []
 

@@ -1,5 +1,5 @@
 import numpy as np
-from models import HexMaze
+from mazegen.models import HexMaze
 from themes import Themes
 from themes import COLORS
 

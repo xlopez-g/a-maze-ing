@@ -1,5 +1,5 @@
 import sys
-import MazeGenerator
+import mazegen
 
 from parser import parser, reader
 from pydantic import ValidationError
@@ -43,12 +43,12 @@ if __name__ == "__main__":
 
     seed = valid_dict.seed
 
-    mazegen = MazeGenerator.MazeGenerator(width,
-                                          height,
-                                          entry,
-                                          exit_pos,
-                                          perfect,
-                                          output_file,
-                                          seed)
+    maze_gen = mazegen.MazeGenerator(width,
+                                     height,
+                                     entry,
+                                     exit_pos,
+                                     perfect,
+                                     output_file,
+                                     seed)
 
-    run_menu(mazegen)
+    run_menu(maze_gen)

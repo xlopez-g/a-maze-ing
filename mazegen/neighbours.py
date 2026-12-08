@@ -1,4 +1,4 @@
-from models import CellMaze
+from mazegen.models import CellMaze
 
 
 def check_valid_neighbours(maze: CellMaze,

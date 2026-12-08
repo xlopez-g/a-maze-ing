@@ -1,19 +1,19 @@
 from themes import Themes
 from themes import COLORS
 from printer import printer
-from create_printable_mazes import create_hex_maze
-import MazeGenerator as mzg
+from mazegen.create_printable_mazes import create_hex_maze
+import mazegen
 
 
 def regenerate_maze(
-        maze_gen: mzg.MazeGenerator) -> mzg.MazeGenerator:
-    new_mazegen = mzg.MazeGenerator(maze_gen.width,
-                                    maze_gen.height,
-                                    maze_gen.entry,
-                                    maze_gen.exit_pos,
-                                    maze_gen.perfect,
-                                    maze_gen.output_file,
-                                    None)
+        maze_gen: mazegen.MazeGenerator) -> mazegen.MazeGenerator:
+    new_mazegen = mazegen.MazeGenerator(maze_gen.width,
+                                        maze_gen.height,
+                                        maze_gen.entry,
+                                        maze_gen.exit_pos,
+                                        maze_gen.perfect,
+                                        maze_gen.output_file,
+                                        None)
     return new_mazegen
 
 
@@ -21,7 +21,7 @@ def display_menu() -> str:
     try:
         print("1 - Generate another maze")
         print("2 - Show/Hide solution")
-        print("3 - Change maze colours")
+        print("3 - Change maze theme")
         print("4 - Exit")
         choice = input("Enter your choice 1 - 4: ")
         return choice
@@ -33,7 +33,7 @@ def display_menu() -> str:
         return "4"
 
 
-def run_menu(maze_gen: mzg.MazeGenerator) -> None:
+def run_menu(maze_gen: mazegen.MazeGenerator) -> None:
     show_solution = False
     hex_maze = create_hex_maze(maze_gen.maze)
     colors = list(Themes)
@@ -64,6 +64,6 @@ def run_menu(maze_gen: mzg.MazeGenerator) -> None:
             case "4":
                 break
             case _:
-                print(COLORS.crimson.value, "invalid option",
-                      COLORS.reset.value)
                 print("\033c", end="", flush=True)
+                print(COLORS.crimson.value, "Invalid input",
+                      COLORS.reset.value)

@@ -1,4 +1,4 @@
-from models import CellMaze, Cell
+from mazegen.models import CellMaze, Cell
 
 
 def define_direction(pos_init: tuple[int, int],
