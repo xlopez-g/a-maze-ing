@@ -18,19 +18,13 @@ def regenerate_maze(
 
 
 def display_menu() -> str:
-    try:
-        print("1 - Generate another maze")
-        print("2 - Show/Hide solution")
-        print("3 - Change maze theme")
-        print("4 - Exit")
-        choice = input("Enter your choice 1 - 4: ")
-        return choice
-    except KeyboardInterrupt:
-        print(COLORS.crimson.value, "\nKeyboardInterrupt", COLORS.reset.value)
-        return "4"
-    except Exception as e:
-        print(COLORS.crimson.value, "\n", e, COLORS.reset.value)
-        return "4"
+
+    print("1 - Generate another maze")
+    print("2 - Show/Hide solution")
+    print("3 - Change maze theme")
+    print("4 - Exit")
+    choice = input("Enter your choice 1 - 4: ")
+    return choice
 
 
 def run_menu(maze_gen: mazegen.MazeGenerator) -> None:
@@ -39,23 +33,30 @@ def run_menu(maze_gen: mazegen.MazeGenerator) -> None:
     colors = list(Themes)
     index = 0
     theme = colors[index]
+    show_solution = False
+    animate = False
+
     while True:
         printer(hex_maze,
                 maze_gen.entry,
                 maze_gen.exit_pos,
                 maze_gen.final_path,
                 theme,
-                show_solution)
+                show_solution,
+                animate)
         choice = display_menu()
         match choice.strip():
             case "1":
                 print("\033c", end="", flush=True)
                 maze_gen = regenerate_maze(maze_gen)
                 hex_maze = create_hex_maze(maze_gen.maze)
+                animate = True
             case "2":
+                animate = False
                 print("\033c", end="", flush=True)
                 show_solution = not show_solution
             case "3":
+                animate = False
                 print("\033c", end="", flush=True)
                 index += 1
                 if index > len(colors) - 1:

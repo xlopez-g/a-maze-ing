@@ -43,16 +43,16 @@ def openable_neighbours(maze: CellMaze,
     y = position[0]
 
     neighbour_list = []
-    neighbour1 = y, x - 1
-    neighbour2 = y, x + 1
-    neighbour3 = y - 1, x
-    neighbour4 = y + 1, x
+    neighbour1 = y, x - 1  # West
+    neighbour2 = y, x + 1  # East
+    neighbour3 = y - 1, x  # North
+    neighbour4 = y + 1, x  # South
 
-    if (x > 0 and maze[y, x].east == 1
+    if (x > 0 and maze[y, x].west == 1
             and neighbour1 not in fourty_two_list):
         neighbour_list.append(neighbour1)
 
-    if (x < width - 1 and maze[y, x].west == 1
+    if (x < width - 1 and maze[y, x].east == 1
             and neighbour2 not in fourty_two_list):
         neighbour_list.append(neighbour2)
 

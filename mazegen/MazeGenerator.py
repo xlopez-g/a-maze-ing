@@ -127,14 +127,9 @@ class MazeGenerator:
         height = maze.height
         width = maze.width
 
-        if height < 7:
-            print("Height not enough for 42 picture")
-            forty_two_list: list[tuple[int, int]] = []
-
-        if width < 9:
-            print("Width not enough for 42 picture")
-            forty_two_list = []
-
+        if height < 7 or width < 9:
+            print("Maze dimensions are too small for the 42 pattern")
+            return []
         else:
 
             x = width // 2
@@ -331,7 +326,7 @@ class MazeGenerator:
             three_wall_position = three_wall_list[0]
             openable_list = openable_neighbours(maze, three_wall_position,
                                                 forty_two_list)
-            print(three_wall_position, openable_list)
+            # print(three_wall_position, openable_list)
             for possible_opening in openable_list:
                 direction = define_direction(three_wall_position,
                                              possible_opening)

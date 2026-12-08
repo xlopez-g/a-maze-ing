@@ -1,7 +1,9 @@
+import sys
 import numpy as np
 from mazegen.models import HexMaze
 from themes import Themes
 from themes import COLORS
+import time
 
 
 def print_box(matrix: np.ndarray,
@@ -47,7 +49,18 @@ def open_cells(matrix: np.ndarray) -> None:
             matrix[yindex, xindex] = "  "
 
 
-def open_passages(matrix: np.ndarray, hex_maze: HexMaze) -> None:
+def animation_frame(matrix: np.ndarray,
+                    theme: Themes) -> None:
+    print("\033[H", end="")
+    print_box(matrix, False, theme)
+    sys.stdout.flush()
+    time.sleep(0.01)
+
+
+def open_passages(matrix: np.ndarray,
+                  hex_maze: HexMaze,
+                  theme: Themes,
+                  animate: bool = False) -> None:
     width = hex_maze.width
     height = hex_maze.height
     for yindex in range(height):
@@ -56,9 +69,14 @@ def open_passages(matrix: np.ndarray, hex_maze: HexMaze) -> None:
             if not cells & 2:
                 # print("E", end="-")
                 matrix[yindex * 2 + 1, xindex * 2 + 2] = "  "
+                if animate:
+                    animation_frame(matrix, theme)
             if not cells & 4:
                 # print("S", end="-")
                 matrix[yindex * 2 + 2, xindex * 2 + 1] = "  "
+                if animate:
+                    animation_frame(matrix, theme)
+    print("\033c", end="", flush=True)
 
 
 def mark_42(matrix: np.ndarray, hex_maze: HexMaze) -> None:
@@ -117,7 +135,8 @@ def printer(hex_maze: HexMaze,
             exit_point: tuple[int, int],
             solution_path: str,
             themes: Themes,
-            show_solution: bool) -> None:
+            show_solution: bool,
+            animate: bool = False) -> None:
     simple_square = "██"
 
     # altura y anchura real para poder representar en
@@ -128,8 +147,8 @@ def printer(hex_maze: HexMaze,
     matrix = np.full((height, width), simple_square)
 
     open_cells(matrix)
-    open_passages(matrix, hex_maze)
     mark_42(matrix, hex_maze)
+    open_passages(matrix, hex_maze, themes, animate)
     mark_solution(matrix, entry_point, solution_path)
     mark_positions(matrix, entry_point, exit_point)
 

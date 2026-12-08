@@ -103,6 +103,4 @@ def three_wall_cells(maze: CellMaze
             if (cell.north + cell.east + cell.south + cell.west) == 3:
                 three_wall_list.append((y, x))
 
-    print("lista d 3paredes", three_wall_list)
-
     return (three_wall_list)

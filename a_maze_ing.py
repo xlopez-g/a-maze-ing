@@ -4,6 +4,7 @@ import mazegen
 from parser import parser, reader
 from pydantic import ValidationError
 from menu import run_menu
+from themes import COLORS
 
 
 if __name__ == "__main__":
@@ -51,4 +52,12 @@ if __name__ == "__main__":
                                      output_file,
                                      seed)
 
-    run_menu(maze_gen)
+    try:
+        run_menu(maze_gen)
+    except KeyboardInterrupt:
+        print(COLORS.crimson.value, "\nKeyboardInterrupt", COLORS.reset.value)
+        sys.exit()
+    except Exception:
+        print(COLORS.crimson.value, "\nUnexpected Error, exiting program...",
+              COLORS.reset.value)
+        sys.exit()
