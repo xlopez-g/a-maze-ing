@@ -111,7 +111,6 @@ def open_passages(matrix: np.ndarray,
                     print("\033c", end="", flush=True)
 
 
-
 def mark_42(matrix: np.ndarray, hex_maze: HexMaze) -> None:
     """Mark fully closed cells (``F``) and their borders for the '42' pattern.
 
