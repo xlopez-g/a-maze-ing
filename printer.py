@@ -39,6 +39,9 @@ def print_box(matrix: np.ndarray,
                 print(theme.value["background"].value, "██",
                       COLORS.reset.value, sep="", end="")
         print("")
+    if height < 15 or width < 19:
+        print(COLORS.crimson.value, "\nNo room for 42 pattern!\n",
+              COLORS.reset.value)
 
 
 def open_cells(matrix: np.ndarray) -> None:
@@ -71,12 +74,14 @@ def open_passages(matrix: np.ndarray,
                 matrix[yindex * 2 + 1, xindex * 2 + 2] = "  "
                 if animate:
                     animation_frame(matrix, theme)
+                    print("\033c", end="", flush=True)
             if not cells & 4:
                 # print("S", end="-")
                 matrix[yindex * 2 + 2, xindex * 2 + 1] = "  "
                 if animate:
                     animation_frame(matrix, theme)
-    print("\033c", end="", flush=True)
+                    print("\033c", end="", flush=True)
+
 
 
 def mark_42(matrix: np.ndarray, hex_maze: HexMaze) -> None:

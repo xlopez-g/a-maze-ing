@@ -131,7 +131,7 @@ class MazeGenerator:
         width = maze.width
 
         if height < 7 or width < 9:
-            print("Maze dimensions are too small for the 42 pattern")
+            # print("Maze dimensions are too small for the 42 pattern")
             return []
         else:
 
