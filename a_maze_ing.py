@@ -10,7 +10,7 @@ from themes import COLORS
 if __name__ == "__main__":
 
     if len(sys.argv) != 2:
-        print("Usage: python3 a-maze-ing.py config.txt")
+        print("Usage: python3 a_maze_ing.py config.txt")
         sys.exit(1)
 
     try:

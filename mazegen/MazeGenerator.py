@@ -1,4 +1,7 @@
 import random
+
+import sys
+
 from typing import Any
 
 from mazegen.models import CellMaze, VisitedMaze
@@ -345,10 +348,12 @@ class MazeGenerator:
         self.forty_two_list = self.create_42()
 
         if self.initial_position in self.forty_two_list:
-            raise ValueError("Entry can not be in 42 picture")
+            print("Entry can not be in 42 picture")
+            sys.exit(1)
 
         if self.end_position in self.forty_two_list:
-            raise ValueError("Exit can not be in 42 picture")
+            print("Exit can not be in 42 picture")
+            sys.exit(1)
 
         self.perfect_maze_solution()
 
