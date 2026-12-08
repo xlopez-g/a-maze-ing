@@ -18,6 +18,20 @@ from mazegen.create_printable_mazes import create_hex_maze
 
 
 class MazeGenerator:
+    """Generates, solves, and exports perfect or imperfect mazes.
+
+    Attributes:
+        width: Maze width in cells.
+        height: Maze height in cells.
+        entry: Entry coordinates as ``(x, y)``.
+        exit_pos: Exit coordinates as ``(x, y)``.
+        perfect: Whether to generate a loop-free perfect maze.
+        output_file: Destination path for the exported maze file.
+        seed: Optional random seed for deterministic generation.
+        forty_two_list: Coordinates ``(y, x)`` reserved for the '42' pattern.
+        maze: Generated ``CellMaze`` structure.
+        final_path: Shortest path string (``N``, ``E``, ``S``, ``W``).
+    """
 
     def __init__(self,
                  width: int,
@@ -27,6 +41,18 @@ class MazeGenerator:
                  perfect: bool,
                  output_file: Any,
                  seed: int | None) -> None:
+        """Initialize configuration and immediately generate and export a maze.
+
+        Args:
+            width: Number of columns in the maze.
+            height: Number of rows in the maze.
+            entry: Entry coordinates as ``(x, y)``.
+            exit_pos: Exit coordinates as ``(x, y)``.
+            perfect: If ``True``, generates a perfect maze; otherwise creates
+                a braided maze with multiple routes.
+            output_file: Path to write the hexadecimal maze and solution.
+            seed: Optional integer seed for reproducible generation.
+        """
 
         self.width = width
         self.height = height
@@ -53,6 +79,18 @@ class MazeGenerator:
     def reading_the_dict(self,
                          parents_dict: dict[tuple[int, int], tuple[int, int]]
                          ) -> str:
+        """Reconstruct the cardinal direction path from a BFS parent map.
+
+        Args:
+            parents_dict: Mapping of each visited ``(y, x)`` cell to its
+                predecessor ``(y, x)`` cell.
+
+        Returns:
+            str: Path string composed of ``N``, ``E``, ``S``, and ``W``.
+
+        Raises:
+            ValueError: If no path exists from entry to exit.
+        """
 
         initial_position = self.initial_position
         end_position = self.end_position
@@ -84,6 +122,11 @@ class MazeGenerator:
         return result
 
     def finding_the_way(self) -> str:
+        """Find the shortest path from entry to exit using BFS.
+
+        Returns:
+            str: Shortest path as a sequence of ``N``, ``E``, ``S``, ``W``.
+        """
 
         maze = self.maze
         initial_position = self.initial_position
@@ -124,6 +167,13 @@ class MazeGenerator:
         return (final_path)
 
     def create_42(self) -> list[tuple[int, int]]:
+        """Compute coordinates for the centered '42' closed-cell pattern.
+
+        Returns an empty list if the maze is smaller than 9x7.
+
+        Returns:
+            list[tuple[int, int]]: List of ``(y, x)`` cells forming '42'.
+        """
 
         maze = self.maze
 
@@ -151,6 +201,7 @@ class MazeGenerator:
         return forty_two_list
 
     def open_corners(self) -> None:
+        """Open passages around the four corners for imperfect mazes."""
 
         maze: CellMaze = self.maze
 
@@ -205,6 +256,14 @@ class MazeGenerator:
     def check_zero_around(self,
                           position: tuple[int, int]
                           ) -> bool:
+        """Check whether the outer ring of a 3x3 block has all walls open.
+
+        Args:
+            position: Center cell ``(y, x)`` of the 3x3 neighborhood.
+
+        Returns:
+            bool: ``True`` if all outer-ring internal walls are open.
+        """
 
         maze = self.maze
 
@@ -232,6 +291,11 @@ class MazeGenerator:
         return (result)
 
     def check_threexthree_area(self) -> bool:
+        """Detect whether any 3x3 area in the maze is completely open.
+
+        Returns:
+            bool: ``True`` if a 3x3 open area exists, ``False`` otherwise.
+        """
 
         maze = self.maze
 
@@ -250,6 +314,11 @@ class MazeGenerator:
         return (result)
 
     def perfect_maze_solution(self) -> CellMaze:
+        """Carve a loop-free spanning tree using randomized DFS backtracking.
+
+        Returns:
+            CellMaze: The generated perfect maze grid.
+        """
 
         maze = self.maze
         initial_position = self.initial_position
@@ -306,6 +375,11 @@ class MazeGenerator:
         return (maze)
 
     def not_perfect_maze_solution(self) -> CellMaze:
+        """Open corners and eliminate dead-ends without creating 3x3 areas.
+
+        Returns:
+            CellMaze: The braided maze grid with multiple independent routes.
+        """
 
         maze = self.maze
         forty_two_list = self.forty_two_list
@@ -344,6 +418,13 @@ class MazeGenerator:
         return maze
 
     def generator(self) -> CellMaze:
+        """Run maze generation, pathfinding, and output file export.
+
+        Exits with status 1 if entry or exit falls inside the '42' pattern.
+
+        Returns:
+            CellMaze: The generated maze grid.
+        """
 
         self.forty_two_list = self.create_42()
 

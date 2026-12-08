@@ -9,6 +9,15 @@ import time
 def print_box(matrix: np.ndarray,
               show: bool,
               theme: Themes) -> None:
+    """Render the expanded character matrix to the terminal using ANSI colors.
+
+    Prints a notice when the maze is too small to fit the '42' pattern.
+
+    Args:
+        matrix: 2D array containing cell, wall, marker, and path tokens.
+        show: Whether to display the solution path.
+        theme: Active color theme from ``Themes``.
+    """
     height, width = matrix.shape
     # imprime cuadrado a cuadrado incluyendo los bordes
     for yindex in range(height):
@@ -45,6 +54,11 @@ def print_box(matrix: np.ndarray,
 
 
 def open_cells(matrix: np.ndarray) -> None:
+    """Clear cell interior positions (odd indices) in the display matrix.
+
+    Args:
+        matrix: 2D display matrix to update in place.
+    """
     height, width = matrix.shape
     # solo los impares para localizar las celdas y no las paredes
     for yindex in range(1, height, 2):
@@ -54,6 +68,12 @@ def open_cells(matrix: np.ndarray) -> None:
 
 def animation_frame(matrix: np.ndarray,
                     theme: Themes) -> None:
+    """Draw a single animation frame at the top-left of the terminal.
+
+    Args:
+        matrix: Current 2D display matrix state.
+        theme: Active color theme from ``Themes``.
+    """
     print("\033[H", end="")
     print_box(matrix, False, theme)
     sys.stdout.flush()
@@ -64,6 +84,14 @@ def open_passages(matrix: np.ndarray,
                   hex_maze: HexMaze,
                   theme: Themes,
                   animate: bool = False) -> None:
+    """Carve open passages in the display matrix from hexadecimal wall data.
+
+    Args:
+        matrix: 2D display matrix to update in place.
+        hex_maze: Hexadecimal maze grid encoding closed walls per cell.
+        theme: Active color theme used when ``animate`` is ``True``.
+        animate: Whether to render incremental carving frames.
+    """
     width = hex_maze.width
     height = hex_maze.height
     for yindex in range(height):
@@ -85,6 +113,12 @@ def open_passages(matrix: np.ndarray,
 
 
 def mark_42(matrix: np.ndarray, hex_maze: HexMaze) -> None:
+    """Mark fully closed cells (``F``) and their borders for the '42' pattern.
+
+    Args:
+        matrix: 2D display matrix to update in place.
+        hex_maze: Hexadecimal maze grid encoding closed walls per cell.
+    """
     width = hex_maze.width
     height = hex_maze.height
     for yindex in range(height):
@@ -104,6 +138,13 @@ def mark_42(matrix: np.ndarray, hex_maze: HexMaze) -> None:
 
 def mark_positions(matrix: np.ndarray, entry: tuple[int, int],
                    exit: tuple[int, int]) -> None:
+    """Place entry and exit markers in the display matrix.
+
+    Args:
+        matrix: 2D display matrix to update in place.
+        entry: Entry coordinates as ``(x, y)``.
+        exit: Exit coordinates as ``(x, y)``.
+    """
     xentry, yentry = entry
     xexit, yexit = exit
 
@@ -114,6 +155,13 @@ def mark_positions(matrix: np.ndarray, entry: tuple[int, int],
 def mark_solution(matrix: np.ndarray,
                   entry: tuple[int, int],
                   path: str) -> None:
+    """Trace the solution path onto the display matrix.
+
+    Args:
+        matrix: 2D display matrix to update in place.
+        entry: Entry coordinates as ``(x, y)``.
+        path: Sequence of cardinal moves (``N``, ``E``, ``S``, ``W``).
+    """
 
     currentx, currenty = entry
     index = 0
@@ -142,6 +190,17 @@ def printer(hex_maze: HexMaze,
             themes: Themes,
             show_solution: bool,
             animate: bool = False) -> None:
+    """Build the visual representation matrix and print the maze.
+
+    Args:
+        hex_maze: Hexadecimal representation of the maze.
+        entry_point: Entry coordinates as ``(x, y)``.
+        exit_point: Exit coordinates as ``(x, y)``.
+        solution_path: Shortest path string from entry to exit.
+        themes: Selected color theme from ``Themes``.
+        show_solution: Whether to render the solution path.
+        animate: Whether to animate opening passages.
+    """
     simple_square = "██"
 
     # altura y anchura real para poder representar en

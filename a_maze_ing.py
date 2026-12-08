@@ -1,3 +1,5 @@
+"""Main entry point for the A-Maze-ing maze generator and visualizer."""
+
 import sys
 import mazegen
 

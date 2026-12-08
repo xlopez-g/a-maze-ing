@@ -2,6 +2,8 @@ from enum import Enum
 
 
 class COLORS(Enum):
+    """ANSI escape sequences for terminal foreground colors."""
+
     # Basic colours
     reset = "\033[0m"
     black = "\033[38;5;16m"
@@ -47,6 +49,8 @@ class COLORS(Enum):
 
 
 class Themes (Enum):
+    """Predefined color theme palettes for maze rendering."""
+
     default = {"background": COLORS.grey,
                "wall_color": COLORS.white,
                "entry_point": COLORS.green,

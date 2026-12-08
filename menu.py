@@ -7,6 +7,14 @@ import mazegen
 
 def regenerate_maze(
         maze_gen: mazegen.MazeGenerator) -> mazegen.MazeGenerator:
+    """Generate a new random maze keeping the same configuration parameters.
+
+    Args:
+        maze_gen: Existing ``MazeGenerator`` instance to copy settings from.
+
+    Returns:
+        mazegen.MazeGenerator: New generator instance with ``seed=None``.
+    """
     new_mazegen = mazegen.MazeGenerator(maze_gen.width,
                                         maze_gen.height,
                                         maze_gen.entry,
@@ -18,6 +26,11 @@ def regenerate_maze(
 
 
 def display_menu() -> str:
+    """Display interactive options and prompt the user for a choice.
+
+    Returns:
+        str: Raw user input string.
+    """
 
     print("1 - Generate another maze")
     print("2 - Show/Hide solution")
@@ -28,6 +41,11 @@ def display_menu() -> str:
 
 
 def run_menu(maze_gen: mazegen.MazeGenerator) -> None:
+    """Run the interactive terminal loop to display and control the maze.
+
+    Args:
+        maze_gen: Initialized ``MazeGenerator`` instance to render.
+    """
     show_solution = False
     hex_maze = create_hex_maze(maze_gen.maze)
     colors = list(Themes)

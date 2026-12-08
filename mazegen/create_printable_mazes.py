@@ -2,6 +2,16 @@ from mazegen.models import CellMaze, BitMaze, HexMaze, Cell
 
 
 def calculate_hex(cell: Cell) -> str:
+    """Encode a cell's four walls as a single uppercase hexadecimal digit.
+
+    Bits correspond to North (1), East (2), South (4), and West (8).
+
+    Args:
+        cell: Cell instance whose walls are encoded.
+
+    Returns:
+        str: Uppercase hexadecimal character (``"0"``–``"F"``).
+    """
 
     result = (cell.north * 1
               + cell.east * 2
@@ -13,6 +23,14 @@ def calculate_hex(cell: Cell) -> str:
 
 def create_hex_maze(maze: CellMaze
                     ) -> HexMaze:
+    """Convert a ``CellMaze`` into its hexadecimal representation.
+
+    Args:
+        maze: Source ``CellMaze`` grid.
+
+    Returns:
+        HexMaze: Grid of hexadecimal wall characters matching ``maze``.
+    """
 
     width = maze.width
     height = maze.height
@@ -30,6 +48,16 @@ def create_bit_maze(maze: CellMaze,
                     width: int,
                     height: int
                     ) -> BitMaze:
+    """Convert a ``CellMaze`` into a decimal-coded ``BitMaze`` grid.
+
+    Args:
+        maze: Source ``CellMaze`` grid.
+        width: Number of columns.
+        height: Number of rows.
+
+    Returns:
+        BitMaze: Grid encoding North, East, South, West walls as base-10 bits.
+    """
 
     bit_maze = BitMaze(width, height)
 

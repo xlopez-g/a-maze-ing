@@ -3,6 +3,15 @@ from mazegen.models import CellMaze, Cell
 
 def define_direction(pos_init: tuple[int, int],
                      pos_next: tuple[int, int]) -> str:
+    """Return the cardinal direction name from ``pos_init`` to ``pos_next``.
+
+    Args:
+        pos_init: Starting cell coordinates as ``(y, x)``.
+        pos_next: Adjacent target cell coordinates as ``(y, x)``.
+
+    Returns:
+        str: One of ``"north"``, ``"east"``, ``"south"``, or ``"west"``.
+    """
 
     y = pos_init[0]
     x = pos_init[1]
@@ -23,6 +32,15 @@ def define_direction(pos_init: tuple[int, int],
 
 def short_direction(pos_init: tuple[int, int],
                     pos_next: tuple[int, int]) -> str:
+    """Return the single-letter direction from ``pos_init`` to ``pos_next``.
+
+    Args:
+        pos_init: Starting cell coordinates as ``(y, x)``.
+        pos_next: Adjacent target cell coordinates as ``(y, x)``.
+
+    Returns:
+        str: One of ``"N"``, ``"E"``, ``"S"``, ``"W"``, or ``""``.
+    """
 
     y = pos_init[0]
     x = pos_init[1]
@@ -46,6 +64,14 @@ def short_direction(pos_init: tuple[int, int],
 def create_conexion(cell1: Cell,
                     cell2: Cell,
                     direction: str) -> None:
+    """Open the shared wall between two adjacent cells.
+
+    Args:
+        cell1: Origin cell.
+        cell2: Adjacent cell in ``direction`` relative to ``cell1``.
+        direction: Cardinal direction (``"north"``, ``"east"``,
+            ``"south"``, or ``"west"``).
+    """
 
     if direction == "north":
         cell1.north = 0
@@ -69,6 +95,14 @@ def create_conexion(cell1: Cell,
 def create_wall(cell1: Cell,
                 cell2: Cell,
                 direction: str) -> None:
+    """Close the shared wall between two adjacent cells.
+
+    Args:
+        cell1: Origin cell.
+        cell2: Adjacent cell in ``direction`` relative to ``cell1``.
+        direction: Cardinal direction (``"north"``, ``"east"``,
+            ``"south"``, or ``"west"``).
+    """
 
     if direction == "north":
         cell1.north = 1
@@ -91,6 +125,14 @@ def create_wall(cell1: Cell,
 
 def three_wall_cells(maze: CellMaze
                      ) -> list[tuple[int, int]]:
+    """Collect coordinates of all dead-end cells with exactly three walls.
+
+    Args:
+        maze: Maze grid to inspect.
+
+    Returns:
+        list[tuple[int, int]]: List of ``(y, x)`` coordinates with 3 walls.
+    """
 
     three_wall_list = []
 

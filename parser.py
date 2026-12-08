@@ -4,6 +4,18 @@ from pydantic import BaseModel, Field, model_validator
 
 
 class Config_Dict(BaseModel):
+    """Validated maze configuration model.
+
+    Attributes:
+        width: Maze width in cells (3 to 100).
+        height: Maze height in cells (3 to 100).
+        entry: Entry coordinates as (x, y).
+        exit_pos: Exit coordinates as (x, y).
+        output_file: Destination filename ending in ``.txt``.
+        perfect: Whether to generate a perfect maze without loops.
+        seed: Optional non-negative random seed for reproducibility.
+    """
+
     width: int = Field(ge=3, le=100)
     height: int = Field(ge=3, le=100)
     entry: tuple[int, int]
@@ -14,6 +26,15 @@ class Config_Dict(BaseModel):
 
     @model_validator(mode='after')
     def parameter_checker(self) -> 'Config_Dict':
+        """Validate coordinate bounds, entry/exit distinctness, and output.
+
+        Returns:
+            Config_Dict: The validated configuration instance.
+
+        Raises:
+            ValueError: If coordinates are out of range, identical, or if
+                the output filename violates constraints.
+        """
         if self.entry[1] >= self.height or self.entry[0] < 0:
             raise ValueError("Entry parameter out of range")
 
@@ -42,6 +63,17 @@ class Config_Dict(BaseModel):
 
 
 def parser(config: dict[str, typing.Any]) -> Config_Dict:
+    """Parse raw configuration strings into a validated ``Config_Dict``.
+
+    Args:
+        config: Raw key-value pairs loaded from the configuration file.
+
+    Returns:
+        Config_Dict: Validated configuration object.
+
+    Raises:
+        ValueError: If required keys are missing or any value is invalid.
+    """
 
     required_keys = {"WIDTH", "HEIGHT", "ENTRY", "EXIT",
                      "OUTPUT_FILE", "PERFECT"}
@@ -127,6 +159,20 @@ def parser(config: dict[str, typing.Any]) -> Config_Dict:
 
 
 def reader(input_file: str) -> dict[str, typing.Any]:
+    """Read a ``KEY=VALUE`` configuration file into a raw dictionary.
+
+    Blank lines and lines starting with ``#`` are ignored.
+
+    Args:
+        input_file: Path to the configuration file.
+
+    Returns:
+        dict[str, typing.Any]: Mapping of configuration keys to string values.
+
+    Raises:
+        ValueError: If syntax is invalid, keys/values are empty, keys are
+            duplicated, or unknown keys are present.
+    """
 
     config = {}
 
