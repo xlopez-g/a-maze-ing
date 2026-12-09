@@ -1,5 +1,7 @@
 import typing
 
+import os
+
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -56,8 +58,9 @@ class Config_Dict(BaseModel):
         if not self.output_file.endswith(".txt"):
             raise ValueError("Output file must end by .txt")
 
-        if self.output_file.startswith("."):
-            raise ValueError("Output file must be in this folder")
+        output_dir = os.path.dirname(os.path.abspath(self.output_file))
+        if not os.path.isdir(output_dir):
+            raise ValueError(f"Output directory does not exist: {output_dir}")
 
         return (self)
 

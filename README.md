@@ -217,9 +217,6 @@ For full library details, see [mazegen/README.md](mazegen/README.md).
 
 ### AI Usage
 
-<!-- Revisad y ajustad este apartado para que refleje exactamente cómo usasteis la IA -->
-
 AI assistance was used selectively during the final review and documentation phase for:
 - Reviewing the codebase against the subject requirements and identifying edge cases.
 - Drafting this `README.md` and standardizing PEP 257 docstrings across modules (reviewed and validated by the team).
-
