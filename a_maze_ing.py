@@ -1,4 +1,9 @@
-"""Main entry point for the A-Maze-ing maze generator and visualizer."""
+"""Main entry point for the A-Maze-ing maze generator and visualizer.
+
+This module handles command-line arguments, loads and validates the
+configuration file, initializes the maze generator, and launches the
+interactive menu.
+"""
 
 import sys
 import mazegen
@@ -9,11 +14,23 @@ from menu import run_menu
 from themes import COLORS
 
 
-if __name__ == "__main__":
+def main() -> None:
+
+    """Run the maze generator application.
+
+    Validates the command-line arguments, reads and parses the
+    configuration file, and initializes the maze generator with
+    the validated settings.
+
+    Once initialized, launches the interactive menu.
+
+    Handles configuration errors, file access issues, unexpected
+    input errors, and keyboard interruptions.
+    """
 
     if len(sys.argv) != 2:
         print("Usage: python3 a_maze_ing.py config.txt")
-        sys.exit(1)
+        sys.exit()
 
     try:
         config = reader(sys.argv[1])
@@ -21,19 +38,19 @@ if __name__ == "__main__":
 
     except ValidationError as e:
         print(e.errors()[0]["msg"])
-        sys.exit(1)
+        sys.exit()
 
     except FileNotFoundError:
         print(f"Error: Configuration file '{sys.argv[1]}' not found")
-        sys.exit(1)
+        sys.exit()
 
     except PermissionError:
         print(f"Error: Cannot read '{sys.argv[1]}'")
-        sys.exit(1)
+        sys.exit()
 
     except (ValueError, KeyError, IndexError) as e:
         print("Error: ", e)
-        sys.exit(1)
+        sys.exit()
 
     width = valid_dict.width
     height = valid_dict.height
@@ -63,3 +80,8 @@ if __name__ == "__main__":
         print(COLORS.crimson.value, "\nUnexpected Error, exiting program...",
               COLORS.reset.value)
         sys.exit()
+
+
+if __name__ == "__main__":
+
+    main()
