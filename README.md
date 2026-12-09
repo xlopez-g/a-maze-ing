@@ -217,6 +217,9 @@ For full library details, see [mazegen/README.md](mazegen/README.md).
 
 ### AI Usage
 
-AI assistance was used selectively during the final review and documentation phase for:
-- Reviewing the codebase against the subject requirements and identifying edge cases.
-- Drafting this `README.md` and standardizing PEP 257 docstrings across modules (reviewed and validated by the team).
+AI assistance was used selectively throughout the development and final review phases for:
+
+Supporting the understanding of the codebase, its logical structure, and the implementation of project requirements.
+Assisting with debugging, identifying potential issues, analyzing edge cases, and suggesting possible solutions.
+Reviewing the codebase against the subject requirements to ensure consistency and completeness.
+Drafting this README.md and standardizing PEP 257 docstrings across modules (reviewed and validated by the team).
