@@ -125,14 +125,14 @@ def mark_42(matrix: np.ndarray, hex_maze: HexMaze) -> None:
             cells = int(hex_maze[yindex, xindex], 16)
             if cells == 15:
                 matrix[yindex * 2 + 1, xindex * 2 + 1] = "42"
-                matrix[yindex * 2, xindex * 2 + 1] = "41"  # arriba
-                matrix[yindex * 2 + 2, xindex * 2 + 1] = "41"  # abajo
-                matrix[yindex * 2 + 1, xindex * 2] = "41"  # izq
-                matrix[yindex * 2 + 1, xindex * 2 + 2] = "41"  # dcha
-                matrix[yindex * 2, xindex * 2 + 2] = "41"  # arriba dcha
-                matrix[yindex * 2, xindex * 2] = "41"  # arriba izq
-                matrix[yindex * 2 + 2, xindex * 2] = "41"  # abajo dcha
-                matrix[yindex * 2 + 2, xindex * 2 + 2] = "41"  # abajo izq
+                matrix[yindex * 2, xindex * 2 + 1] = "41"  # up
+                matrix[yindex * 2 + 2, xindex * 2 + 1] = "41"  # down
+                matrix[yindex * 2 + 1, xindex * 2] = "41"  # left
+                matrix[yindex * 2 + 1, xindex * 2 + 2] = "41"  # right
+                matrix[yindex * 2, xindex * 2 + 2] = "41"  # up right
+                matrix[yindex * 2, xindex * 2] = "41"  # up left
+                matrix[yindex * 2 + 2, xindex * 2] = "41"  # dwon right
+                matrix[yindex * 2 + 2, xindex * 2 + 2] = "41"  # down left
 
 
 def mark_positions(matrix: np.ndarray, entry: tuple[int, int],
@@ -202,8 +202,8 @@ def printer(hex_maze: HexMaze,
     """
     simple_square = "██"
 
-    # altura y anchura real para poder representar en
-    # la terminal junto al borde exterior
+    # real widht and height to represente exterior
+    # border on terminal
     width = hex_maze.width * 2 + 1
     height = hex_maze.height * 2 + 1
 

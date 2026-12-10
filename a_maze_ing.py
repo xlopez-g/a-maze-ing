@@ -29,7 +29,9 @@ def main() -> None:
     """
 
     if len(sys.argv) != 2:
-        print("Usage: python3 a_maze_ing.py config.txt")
+        print(COLORS.crimson.value,
+              "Usage: python3 a_maze_ing.py config.txt",
+              COLORS.reset.value)
         sys.exit()
 
     try:
@@ -37,19 +39,27 @@ def main() -> None:
         valid_dict = parser(config)
 
     except ValidationError as e:
-        print(e.errors()[0]["msg"])
+        print(COLORS.crimson.value,
+              e.errors()[0]["msg"],
+              COLORS.reset.value)
         sys.exit()
 
     except FileNotFoundError:
-        print(f"Error: Configuration file '{sys.argv[1]}' not found")
+        print(COLORS.crimson.value,
+              f"Error: Configuration file '{sys.argv[1]}' not found",
+              COLORS.reset.value)
         sys.exit()
 
     except PermissionError:
-        print(f"Error: Cannot read '{sys.argv[1]}'")
+        print(COLORS.crimson.value,
+              f"Error: Cannot read '{sys.argv[1]}'",
+              COLORS.reset.value)
         sys.exit()
 
     except (ValueError, KeyError, IndexError) as e:
-        print("Error: ", e)
+        print(COLORS.crimson.value,
+              "Error: ", e,
+              COLORS.reset.value)
         sys.exit()
 
     width = valid_dict.width
