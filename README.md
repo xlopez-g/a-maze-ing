@@ -195,7 +195,7 @@ For full library details, see [mazegen/README.md](mazegen/README.md).
 ### Retrospective
 
 - **What worked well**: Splitting generation from rendering early made packaging `mazegen` straightforward; validating outputs continuously with `maze_analyzer.py` and `mypy --strict` caught coordinate `(x, y)` vs `(y, x)` mismatches and edge cases early.
-- **What could be improved**: Adding automated unit tests (`pytest`/`unittest`) from the start and decoupling file output from `MazeGenerator.__init__` so callers can generate mazes purely in memory if desired.
+- **What could be improved**: Adding automated unit tests (`pytest`/`unittest`) from the start and decoupling file output from `MazeGenerator.__init__` so callers can generate mazes purely in memory if desired. We could also wanted to implement a "playable" version but decided not to due to time constraints.
 
 ### Tools Used
 
@@ -214,6 +214,11 @@ For full library details, see [mazegen/README.md](mazegen/README.md).
 - [Breadth-first search (Wikipedia)](https://en.wikipedia.org/wiki/Breadth-first_search) — Shortest-path search on unweighted grid graphs.
 - [Python Packaging User Guide](https://packaging.python.org/en/latest/tutorials/packaging-projects/) — Building `.whl` distributions with `pyproject.toml` and `setuptools`.
 - [Pydantic Documentation](https://docs.pydantic.dev/) & [NumPy Documentation](https://numpy.org/doc/).
+- [Terminal colors](https://xterm.codes/?utm_source=chatgpt.com&syntax=octal&lang=python&target=bg)
+- [License](https://choosealicense.com/licenses/mit/?utm_source)
+- [Visualizer](https://amazing.ahmadkailany.com/)
+- [Python packaging](https://labex.io/pythoncheatsheet/es/cheatsheet/packaging)
+- [Also python packaging](https://robot-educatif.info/es/python-packaging-pyproject/)
 
 ### AI Usage
 
@@ -221,5 +226,4 @@ AI assistance was used selectively throughout the development and final review p
 
 Supporting the understanding of the codebase, its logical structure, and the implementation of project requirements.
 Assisting with debugging, identifying potential issues, analyzing edge cases, and suggesting possible solutions.
-Reviewing the codebase against the subject requirements to ensure consistency and completeness.
 Drafting this README.md and standardizing PEP 257 docstrings across modules (reviewed and validated by the team).
