@@ -429,11 +429,11 @@ class MazeGenerator:
         self.forty_two_list = self.create_42()
 
         if self.initial_position in self.forty_two_list:
-            print("Entry can not be in 42 picture")
+            print("Entry can not be in 42 pattern")
             sys.exit(1)
 
         if self.end_position in self.forty_two_list:
-            print("Exit can not be in 42 picture")
+            print("Exit can not be in 42 pattern")
             sys.exit(1)
 
         self.perfect_maze_solution()
